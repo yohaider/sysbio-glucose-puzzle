@@ -1,0 +1,17 @@
+# OhioT1DM data may not be redistributed (data use agreement)
+data/*
+!data/README.md
+*.csv
+*.xml
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
