@@ -42,7 +42,7 @@ Calendar dates are shifted for privacy, but time of day and weekday structure ar
 - **H2** — Daily mean glucose differs between weekend days and weekdays.
 - **H3** — Glucose falls more in the 60 min after exercise onset than in comparable windows without exercise.
 
-**Test selection.** We assessed normality with the Lilliefors and Jarque–Bera tests. Some groups were clearly non-normal (e.g. H1 day–night differences of subject 559, Lilliefors p = 0.001), and some groups were small (10–12 weekend days per subject). Rank-based tests make no assumption about the noise distribution and are more stable, so we used them as primary tests:
+**Test selection.** We assessed normality with the Lilliefors and Jarque–Bera tests. Some groups were clearly non-normal (e.g. H1 day–night differences of subject 559, Lilliefors p = 0.001), and some groups were small (10–12 weekend days per subject). We also inspected density histograms with kernel density estimates (KDEs) for the H1 paired differences and H2 weekday/weekend daily means (Figs. 4–5). These are descriptive visualizations; the KDE for a small weekend sample should be interpreted cautiously. Rank-based tests make no assumption about the noise distribution and are more stable, so we used them as primary tests:
 
 - **H1:** Wilcoxon signed-rank test, because the design is paired (each day yields a night mean and a day mean).
 - **H2 and H3:** Wilcoxon rank-sum test, because the groups are independent.
@@ -122,6 +122,10 @@ The t-test (paired for H1, two-sample for H2 and H3) and the two-sample Kolmogor
 | 591 | 22 | 134 | −45.0 | +5.0 | −50.0 | <0.001 | **<0.001** | **<0.001** |
 
 *Fig. 3 (h3_exercise.png): 60-min CGM change in matched control windows (grey) and after exercise onset (red); each dot is one bout.*
+
+*Fig. 4 (h1_day_night_density.png): Density histograms (bars) and KDE curves for per-day day–night differences by subject. The dashed line marks zero difference.*
+
+*Fig. 5 (h2_weekday_weekend_density.png): Overlaid density histograms (bars) and KDE curves for weekday (grey) and weekend (green) daily mean glucose, by subject.*
 
 ### 3.2 Part II — Data-driven analysis [PART II – TODO]
 <!-- One short paragraph + one figure/table per task. Keep to ~2.5 pages. -->

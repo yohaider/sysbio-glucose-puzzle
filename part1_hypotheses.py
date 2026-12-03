@@ -41,7 +41,6 @@ from scipy import stats
 from statsmodels.stats.diagnostic import lilliefors
 
 warnings.filterwarnings("ignore")
-
 DATA_DIR = sys.argv[1]
 OUT_DIR = sys.argv[2] if len(sys.argv) > 2 else "part1_output"
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -125,6 +124,16 @@ def paired_boxplot(groups, labels, colors, ylabel, title, fname):
     plt.close(fig)
 
 
+def density_hist_kde(ax, values, bins, color, label):
+    values = np.asarray(values, dtype=float)
+    ax.hist(values, bins=bins, density=True, color=color, alpha=0.3)
+    kde = stats.gaussian_kde(values)
+    bandwidth = np.sqrt(kde.covariance[0, 0])
+    grid = np.linspace(values.min() - 3 * bandwidth,
+                       values.max() + 3 * bandwidth, 200)
+    ax.plot(grid, kde(grid), color=color, lw=1.8, label=label)
+
+
 # ---------------------------------------------------------------- H1
 def h1_day_night(d):
     """Paired design: each calendar day gives a night mean and a day mean."""
@@ -155,6 +164,21 @@ def h1_day_night(d):
                    "Mean CGM per window (mg/dL)",
                    "H1: night (00-06h, blue) vs day (06-24h, orange)",
                    "h1_day_night.png")
+    subjects = sorted(wide.subject.unique())
+    fig, axes = plt.subplots(2, 3, figsize=(11, 7), squeeze=False)
+    for ax, sid in zip(axes.flat, subjects):
+        values = wide.loc[wide.subject == sid, "diff"].to_numpy()
+        bins = np.histogram_bin_edges(values, bins="auto")
+        density_hist_kde(ax, values, bins, "#4a6fa5", "KDE")
+        ax.axvline(0, color="k", lw=0.7, ls="--")
+        ax.set_title(f"Subject {sid}")
+        ax.set_xlabel("Day - night difference (mg/dL)")
+        ax.set_ylabel("Probability density")
+        ax.legend(fontsize=8)
+    fig.suptitle("H1: Density of daily day-night differences")
+    fig.tight_layout(rect=[0, 0, 1, 0.95])
+    fig.savefig(os.path.join(OUT_DIR, "h1_day_night_density.png"), dpi=200)
+    plt.close(fig)
     return res, across
 
 
@@ -185,6 +209,22 @@ def h2_weekend(d):
                    sorted(daily.subject.unique()), ["#9aa5b1", "#6a994e"],
                    "Daily mean CGM (mg/dL)",
                    "H2: weekday (grey) vs weekend (green)", "h2_weekend.png")
+    subjects = sorted(daily.subject.unique())
+    fig, axes = plt.subplots(2, 3, figsize=(11, 7), squeeze=False)
+    for ax, sid in zip(axes.flat, subjects):
+        s = daily[daily.subject == sid]
+        wd, we = s[~s.weekend]["mean"], s[s.weekend]["mean"]
+        bins = np.histogram_bin_edges(np.concatenate([wd, we]), bins="auto")
+        density_hist_kde(ax, wd, bins, "#9aa5b1", "Weekday KDE")
+        density_hist_kde(ax, we, bins, "#6a994e", "Weekend KDE")
+        ax.set_title(f"Subject {sid}")
+        ax.set_xlabel("Daily mean CGM (mg/dL)")
+        ax.set_ylabel("Probability density")
+        ax.legend(fontsize=8)
+    fig.suptitle("H2: Weekday and weekend daily mean density")
+    fig.tight_layout(rect=[0, 0, 1, 0.95])
+    fig.savefig(os.path.join(OUT_DIR, "h2_weekday_weekend_density.png"), dpi=200)
+    plt.close(fig)
     return res, across
 
 

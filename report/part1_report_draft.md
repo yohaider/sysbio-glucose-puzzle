@@ -18,7 +18,7 @@ All three hypotheses were defined *a priori*:
   H₀: the 60-min glucose change after exercise onset does not differ from that in control windows.
 
 ### Test selection
-Before choosing between parametric and rank-based tests, we checked normality with the Lilliefors and Jarque–Bera tests. Some groups were clearly non-normal (e.g., the H1 day–night differences of subject 559, Lilliefors p = 0.001). Some groups were small (10–12 weekend days per subject). Rank-based tests make no assumption about the noise distribution and are more stable, so we used them as the primary tests:
+Before choosing between parametric and rank-based tests, we checked normality with the Lilliefors and Jarque–Bera tests. Some groups were clearly non-normal (e.g., the H1 day–night differences of subject 559, Lilliefors p = 0.001). Some groups were small (10–12 weekend days per subject). We also inspected density histograms with kernel density estimates (KDEs) for the H1 paired differences and H2 weekday/weekend daily means (Figs. 4–5). These are descriptive visualizations; the KDE for a small weekend sample should be interpreted cautiously. Rank-based tests make no assumption about the noise distribution and are more stable, so we used them as the primary tests:
 
 - **H1** has a paired design, because each calendar day yields both a night mean and a day mean. We used the **Wilcoxon signed-rank test**.
 - **H2** and **H3** compare independent groups. We used the **Wilcoxon rank-sum test**.
@@ -108,6 +108,10 @@ We identified 118 exercise bouts with complete CGM coverage, together with 541 m
 | 591 | 22 | 134 | −45.0 | +5.0 | −50.0 | <0.001 | **<0.001** | **<0.001** |
 
 *Fig. 3 (h3_exercise.png): 60-min CGM change in matched control windows (grey) and after exercise onset (red). Each dot is one exercise bout. Dashed line: no change.*
+
+*Fig. 4 (h1_day_night_density.png): Density histograms (bars) and KDE curves for per-day day–night differences by subject. The dashed line marks zero difference.*
+
+*Fig. 5 (h2_weekday_weekend_density.png): Overlaid density histograms (bars) and KDE curves for weekday (grey) and weekend (green) daily mean glucose, by subject.*
 
 ## Discussion points (for the Discussion section)
 
